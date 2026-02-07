@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cynthia 💘</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    touch-action: manipulation;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #ffb6c1, #ff5f9e);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+  }
+
+  #screen {
+    position: relative;
+    z-index: 5;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 1.2rem;
+    max-width: 85%;
+  }
+
+  button {
+    position: relative;
+    z-index: 10;
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  #startBtn {
+    background: white;
+    color: #ff2d6f;
+    font-size: 1.4rem;
+  }
+
+  #yes {
+    background: #ff2d6f;
+    color: white;
+    margin: 20px;
+  }
+
+  #no {
+    background: white;
+    color: #ff2d6f;
+    position: absolute;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 4s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-400px); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div id="screen">
+  <h1>Hey Cynthia 💗</h1>
+  <p>Before we begin…<br>tap the button 👀</p>
+  <button id="startBtn">Start 💖</button>
+</div>
+
+<audio id="music">
+  <!-- put your mp3 file name here -->
+  <source src="narien.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const screen = document.getElementById("screen");
+const music  = document.getElementById("music");
+let noCount = 0;
+
+document.getElementById("startBtn").addEventListener("click", startGame);
+
+function startGame() {
+  screen.innerHTML = `
+    <h1>Cynthia, will you be my Valentine? 💘</h1>
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 😈</button>
+  `;
+
+  const yes = document.getElementById("yes");
+  const no  = document.getElementById("no");
+
+  yes.addEventListener("click", yesClicked);
+  no.addEventListener("mouseover", noEvil);
+  no.addEventListener("touchstart", noEvil);
+}
+
+function noEvil() {
+  noCount++;
+
+  const no = document.getElementById("no");
+  const x = Math.random() * (window.innerWidth - 140);
+  const y = Math.random() * (window.innerHeight - 100);
+  no.style.left = x + "px";
+  no.style.top  = y + "px";
+
+  const texts = [
+    "No 😅",
+    "Are you sure? 🤨",
+    "Try again 😜",
+    "Missed me 😏",
+    "This hurts 💔",
+    "Why tho 😭",
+    "Still no?? 😐",
+    "I’m getting mad 😡",
+    "Stop 😈",
+    "NO DISABLED 💀"
+  ];
+  no.textContent = texts[Math.min(noCount, texts.length - 1)];
+
+  if (noCount > 5 && noCount % 2 === 0) {
+    evilPopup();
+  }
+
+  if (noCount > 8) {
+    document.body.style.background =
+      "radial-gradient(circle, black, #ff2d6f)";
+  }
+}
+
+function evilPopup() {
+  const div = document.createElement("div");
+  div.style.position = "fixed";
+  div.style.zIndex = "20";
+  div.style.top = Math.random()*80 + "%";
+  div.style.left = Math.random()*80 + "%";
+  div.style.background = "white";
+  div.style.color = "#ff2d6f";
+  div.style.padding = "10px 20px";
+  div.style.borderRadius = "10px";
+  div.style.fontWeight = "bold";
+  div.textContent = "❌ WRONG ANSWER";
+  document.body.appendChild(div);
+
+  setTimeout(() => div.remove(), 1200);
+}
+
+function yesClicked() {
+  music.play().catch(()=>{});
+
+  screen.innerHTML = `
+    <h1>YAYYY 🥹💖</h1>
+    <p>
+      You chose me.<br><br>
+      That means laughs, care, chaos,
+      late talks, and real moments.<br><br>
+      Happy Valentine’s Day, Cynthia 💕
+    </p>
+  `;
+
+  for (let i = 0; i < 40; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.style.left = Math.random()*window.innerWidth + "px";
+    h.style.top  = window.innerHeight + "px";
+    h.textContent = "💗";
+    h.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(h);
+  }
+}
+</script>
+
+</body>
+  </html>
